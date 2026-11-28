@@ -1,0 +1,97 @@
+<!DOCTYPE html>
+<html lang="bn">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>প্রিয় জিনিস বিক্রি – কমিক অ্যানিমেশন</title>
+<link href="https://fonts.googleapis.com/css2?family=Hind+Siliguri:wght@500;700&display=swap" rel="stylesheet">
+<style>
+:root{--page:#efefef;--btn:#111;--btnt:#ffe500;box-sizing:border-box;padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px);color-scheme:light dark}
+@media (prefers-color-scheme:dark){:root:not([data-theme="light"]){--page:#0e0e0e;--btn:#ffe500;--btnt:#111}}
+:root[data-theme="dark"]{--page:#0e0e0e;--btn:#ffe500;--btnt:#111}
+html{scroll-padding-top:env(safe-area-inset-top,0px)}
+*{box-sizing:border-box}
+body{margin:0;min-height:100vh;background:var(--page);font-family:'Hind Siliguri','Noto Sans Bengali','Kalpurush',sans-serif;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:14px;padding:14px}
+#stage{position:relative;width:min(92vw,calc((100vh - 110px)*9/16),380px);aspect-ratio:9/16;border-radius:20px;overflow:hidden;background:#ffe500 radial-gradient(#e0c400 22%,transparent 24%) 0 0/16px 16px;border:5px solid #111;color:#111}
+#stage.hit{animation:quake .5s}
+#meter{position:absolute;top:3%;left:6%;right:6%;display:flex;justify-content:space-between;align-items:center;font-weight:700;font-size:clamp(14px,4.6vw,19px);background:#111;color:#ffe500;border-radius:10px;padding:6px 12px;opacity:0;transition:opacity .3s}
+#meter b{font-size:1.5em}
+#words{position:absolute;inset:14% 5% 8%;display:flex;flex-direction:column;justify-content:center;align-items:center;gap:2.4%;text-align:center}
+.w{font-weight:700;line-height:1.15;background:#fff;border:4px solid #111;border-radius:12px;padding:.1em .45em;box-shadow:6px 6px 0 #111;opacity:0;transform:scale(2.6) rotate(-6deg)}
+.w.on{animation:slam .38s cubic-bezier(.2,1.4,.4,1) forwards}
+.w1{font-size:clamp(28px,10.5vw,46px);background:#ff5fa2}
+.w2{font-size:clamp(24px,8.4vw,36px)}
+.w3{font-size:clamp(28px,10.5vw,46px);background:#35d6ff}
+.w4{font-size:clamp(22px,7.4vw,32px)}
+.w5{font-size:clamp(30px,11.5vw,52px);background:#111;color:#ffe500}
+#stamp{position:absolute;left:50%;top:44%;width:80%;margin-left:-40%;text-align:center;font-weight:700;font-size:clamp(38px,15vw,68px);color:#e3122d;border:7px solid #e3122d;border-radius:14px;padding:.05em 0;background:rgba(255,255,255,.88);opacity:0;transform:scale(3) rotate(-14deg);pointer-events:none}
+#stamp.on{animation:stamp .35s cubic-bezier(.2,1.5,.4,1) forwards}
+.fly{position:absolute;left:50%;top:60%;font-size:clamp(28px,9vw,44px);animation:fly 1.5s ease-out forwards}
+@keyframes slam{60%{transform:scale(.92) rotate(1deg)}to{opacity:1;transform:scale(1) rotate(-1.5deg)}}
+@keyframes stamp{to{opacity:1;transform:scale(1) rotate(-11deg)}}
+@keyframes quake{20%{transform:translate(-9px,5px)}40%{transform:translate(8px,-6px)}60%{transform:translate(-6px,-4px)}80%{transform:translate(5px,4px)}}
+@keyframes fly{0%{opacity:1;transform:translate(-50%,-50%) scale(.4)}100%{opacity:0;transform:translate(calc(-50% + var(--x)),calc(-50% + var(--y))) scale(1.6) rotate(var(--r))}}
+#replay{font-weight:700;font-size:16px;font-family:inherit;border:0;border-radius:999px;padding:10px 26px;background:var(--btn);color:var(--btnt);cursor:pointer}
+#replay:focus-visible{outline:3px solid #35d6ff;outline-offset:3px}
+@media (prefers-reduced-motion:reduce){#stage.hit{animation:none}}
+</style>
+</head>
+<body>
+<div id="stage" aria-label="কমিক টাইপোগ্রাফি অ্যানিমেশন">
+  <div id="meter"><span>দাম মাত্র</span><b id="num">৳ ০</b></div>
+  <div id="words">
+    <div class="w w1">আপনার বউ কে </div>
+    <div class="w w2">কিছু টাকার বিনিময়ে</div>
+
+    <div class="w w3">বিক্রি করে দিচ্ছেন</div>    
+    <div class="w w5">সত্যি হাস্যকর 🤣</div>
+  </div>
+  <div id="stamp">আসল পুরুষ 🫵🏻</div>
+</div>
+<button id="replay" type="button">আবার দেখো ↻</button>
+<script>
+(function(){
+var stage=document.getElementById('stage'),ws=[].slice.call(document.querySelectorAll('.w')),
+    stamp=document.getElementById('stamp'),meter=document.getElementById('meter'),num=document.getElementById('num');
+var timers=[],tick=null;
+function at(ms,fn){timers.push(setTimeout(fn,ms))}
+function bn(n){return String(n).replace(/\d/g,function(d){return '০১২৩৪৫৬৭৮৯'[d]})}
+function show(i){ws[i].classList.add('on')}
+function hit(){stage.classList.remove('hit');void stage.offsetWidth;stage.classList.add('hit')}
+function count(){
+  var v=0;meter.style.opacity=1;
+  tick=setInterval(function(){v+=25;num.textContent='৳ '+bn(v);if(v>=500)clearInterval(tick)},40);
+}
+function burst(){
+  var e=['🤣','😂','🤣','💸','🤣','😭','🤣','💰'];
+  e.forEach(function(c,k){
+    var s=document.createElement('span');s.className='fly';s.textContent=c;
+    var a=k/e.length*6.283;
+    s.style.setProperty('--x',Math.cos(a)*150+'px');
+    s.style.setProperty('--y',Math.sin(a)*190+'px');
+    s.style.setProperty('--r',(k%2?1:-1)*40+'deg');
+    stage.appendChild(s);
+    setTimeout(function(){s.remove()},1600);
+  });
+}
+function play(){
+  timers.forEach(clearTimeout);timers=[];clearInterval(tick);
+  ws.forEach(function(w){w.classList.remove('on')});
+  stamp.classList.remove('on');stage.classList.remove('hit');
+  meter.style.opacity=0;num.textContent='৳ ০';
+  stage.querySelectorAll('.fly').forEach(function(s){s.remove()});
+  at(300,function(){show(0);hit()});
+  at(1500,function(){show(1);count()});
+  at(3000,function(){show(2)});
+  at(3600,function(){stamp.classList.add('on');hit()});
+  at(5200,function(){show(3)});
+  at(6400,function(){show(4);hit();burst()});
+  at(8000,burst);
+  at(11000,play);
+}
+document.getElementById('replay').addEventListener('click',play);
+play();
+})();
+</script>
+</body>
+</html>
